@@ -7,12 +7,16 @@
 <meta name="description" content="Bambole di stoffa, case di bambola e boschi di feltro fatti a mano da Violette.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
+<script>
+/* se il browser non legge una foto .webp, carica la stessa in .png */
+document.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'&&/\.webp$/.test(i.src))i.src=i.src.replace(/webp$/,'png')},true);
+</script>
 <style>
 :root{color-scheme:light;--ink:#2c2438;--dim:#5b5169;--viola:#56466f;--celeste:#dbe5f1;--filo:#b02c36;
  --lino:url(img/lino.webp) 0 0/160px;--chiaro:url(img/lino-chiaro.webp) 0 0/160px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.5 "Alegreya Sans","Gill Sans",sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.5 "Alegreya Sans","Gill Sans",sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}p{text-wrap:pretty}
 h1,h2,h3,.nome{font-family:"IM Fell Double Pica",Georgia,serif;font-weight:400;text-wrap:balance}
 h1{font-size:clamp(46px,5.6vw,80px);line-height:1}
@@ -21,7 +25,7 @@ h3{font-size:25px;line-height:1.15}
 img{display:block;max-width:100%}a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--filo);outline-offset:4px}
-.in{width:min(1220px,100% - 48px);margin-inline:auto}
+.in{width:calc(100% - 48px);max-width:1220px;margin-left:auto;margin-right:auto}
 section{position:relative;padding-block:clamp(72px,8vw,120px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:3px;background:var(--viola);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
 .btn:hover{background:#3f3255}
@@ -30,7 +34,7 @@ section{position:relative;padding-block:clamp(72px,8vw,120px)}
 /* punto filza: il filo rosso delle cinghie del soldatino */
 .filza{background:repeating-linear-gradient(90deg,var(--filo) 0 11px,#0000 11px 18px) 0 50%/100% 2px no-repeat}
 
-header{position:sticky;top:0;z-index:9;background:#fff}
+header{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:#fff}
 header .in{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:74px}
 header::after{content:"";display:block;height:2px;margin-top:-6px;margin-bottom:4px;background:repeating-linear-gradient(90deg,var(--filo) 0 11px,#0000 11px 18px)}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
@@ -79,7 +83,7 @@ header a:not(.nome):hover{text-decoration:underline;text-underline-offset:6px}
 .cesto .zoom{height:100%;min-height:clamp(320px,40vw,600px)}
 .cesto .txt{align-self:center;padding:clamp(40px,5vw,84px) max(24px,calc((100vw - 1220px)/2)) clamp(40px,5vw,84px) clamp(28px,5vw,80px)}
 
-.negozio{background:#fff;overflow:clip}
+.negozio{background:#fff;overflow:hidden;overflow:clip}
 /* il folletto appeso a un filo */
 .filo{position:absolute;top:0;right:max(6vw,calc((100vw - 1220px)/2 + 60px));width:clamp(74px,8.4vw,122px);padding-top:clamp(40px,5vw,76px);transform-origin:50% 0}
 .filo::before{content:"";position:absolute;left:49%;top:0;height:clamp(44px,5.4vw,82px);border-left:1.5px solid var(--filo)}
@@ -124,10 +128,11 @@ footer{background:var(--lino),var(--viola);color:#fff;padding:56px 0 44px}
 footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
+dialog:not([open]){display:none}
 dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
 dialog::backdrop{background:#1f172eeb}
 dialog img{max-width:94vw;max-height:82vh}
-dialog img[src$=webp]{background:var(--celeste);padding:24px}
+dialog img[src$=webp],dialog img[src$=png]{background:var(--celeste);padding:24px}
 dialog .btn{margin:16px auto 0;display:flex;background:#fff;color:var(--ink)}
 [hidden]{display:none!important}
 
@@ -167,6 +172,59 @@ dialog .btn{margin:16px auto 0;display:flex;background:#fff;color:var(--ink)}
  @keyframes salta{40%{transform:scale(1.5)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ---------- browser vecchi ----------
+   Qui sotto ci sono solo ripieghi: i browser aggiornati li saltano. */
+.finta{position:fixed;z-index:30;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;max-width:none;max-height:none;padding:24px 0;text-align:center;overflow:auto;background:#1f172e;background:#1f172eeb;-webkit-overflow-scrolling:touch}
+.finta img{margin:0 auto}
+/* riquadri con proporzioni fisse: iPhone prima di iOS 15, Chrome prima dell'88 */
+@supports not (aspect-ratio:1){
+ .pezzo .campione,.due .zoom{position:relative;height:0;padding-top:125%}
+ .due .zoom{padding-top:100%}
+ .due .zoom img{position:absolute;top:0;left:0}
+ @media(max-width:760px){
+  .cesto .zoom,.stanza .zoom{position:relative;height:0;padding-top:75%}
+  .cesto .zoom img,.stanza .zoom img{position:absolute;top:0;left:0}
+ }
+}
+/* spazi tra gli elementi in fila: iPhone prima di iOS 14.5, Chrome prima dell'87 */
+@supports not (inset:0){
+ section{padding-top:84px;padding-bottom:84px}
+ .hero{padding-top:56px;padding-bottom:0}.case,.ordine{padding-top:130px}.cesto,.stanza{padding-top:0;padding-bottom:0}
+ .pezzo .campione img{top:0;right:0;bottom:0;left:0}
+ header .in>*+*{margin-left:28px}.nome img,.etichetta img{margin-right:11px}
+ .fila .zoom+.zoom{margin-left:18px}
+ .filtri button{margin-right:30px}
+ .pezzo>*+*{margin-top:8px}.pezzo h3{margin-top:18px}.pezzo .metti{margin-top:12px}
+ #canali>*{margin:0 12px 12px 0}
+ footer .in>*{margin:10px 20px 10px 0}
+ @media(max-width:760px){
+  section{padding-top:64px;padding-bottom:64px}.hero{padding-top:36px;padding-bottom:0}.case,.ordine{padding-top:120px}.cesto,.stanza{padding-top:0;padding-bottom:0}
+ }
+ @media(max-width:600px){
+  header .in>*+*{margin-left:14px}.nome img{margin-right:6px}.fila .zoom+.zoom{margin-left:8px}.filtri button{margin-right:22px}
+ }
+}
+/* misure fluide: iPhone prima di iOS 13.4, Chrome prima del 79 */
+@supports not (width:clamp(1px,2px,3px)){
+ h1{font-size:46px}h2{font-size:38px}.txt h3{font-size:31px}.etichetta.grande{font-size:24px}
+ .dico,.testa{grid-gap:24px}.txt{grid-gap:16px}.testa{grid-gap:14px;margin-bottom:36px}.due{grid-gap:14px}.foglio{grid-gap:22px;padding:24px}
+ .hero .in,.casa,.ordine .in{grid-gap:28px}.casa+.casa{margin-top:64px}
+ .banco{grid-gap:52px 26px}label{grid-gap:8px}#lista li{grid-gap:16px}
+ .cesto .txt,.stanza .txt{padding:44px 24px}
+ .filo{width:74px;padding-top:40px;right:6vw}.filo::before{height:44px}
+ .cesto .zoom,.stanza .zoom{min-height:320px}
+ @media(min-width:761px){h1{font-size:60px}h2{font-size:48px}.dico{padding-bottom:56px}.ramo{width:180px}}
+ @media(max-width:760px){.cesto .txt,.stanza .txt{padding:40px 18px 52px}.cesto .zoom,.stanza .zoom{min-height:0}}
+ @media(max-width:600px){.banco{grid-gap:38px 14px}}
+}
+/* Internet Explorer: leggibile, senza decorazioni */
+@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){
+ body{color:#2c2438}.hero,.stanza,footer,.btn,#conta{background:#56466f;color:#fff}.dico .btn{background:#fff;color:#2c2438}
+ .case,.ordine{background:#dbe5f1}.etichetta{background:#fff;color:#2c2438}
+ section{padding:60px 0}.fila .zoom,.casa .campione{width:auto;max-width:480px}.fila .zoom{max-width:22%}
+ .pezzo{display:inline-block;vertical-align:top;width:23%;margin:0 1% 40px}.pezzo .campione{height:320px;background:#e5dccb}.pezzo .campione img{top:0;left:0;width:auto;height:auto;max-width:100%;max-height:100%}
+ .filo,.ramo,.pizzo{display:none}
+}
 </style>
 </head>
 <body id="inizio">
@@ -259,9 +317,10 @@ dialog .btn{margin:16px auto 0;display:flex;background:#fff;color:var(--ink)}
 <dialog id="grande" aria-label="Foto ingrandita"><img alt=""><button class="btn" type="button">Chiudi</button></dialog>
 
 <script>
-{
+/* scritto apposta senza sintassi recente: deve funzionare anche sui browser vecchi */
+(function(){
 /* ---------- DA COMPILARE: i recapiti ---------- */
-const CONTATTI = {
+var CONTATTI = {
   whatsapp: '',   // con prefisso, solo cifre: 39333...
   email: ''
 };
@@ -269,7 +328,7 @@ const CONTATTI = {
    id breve e unico, n nome, c categoria, f foto, p colore della stoffa, t testo,
    m: 'foto' se l'immagine non è scontornata,
    prezzo: per esempio '45 €' (vuoto = non compare) */
-const PEZZI = [
+var PEZZI = [
   {id:"ballerina", n:"Ballerina", c:"Bambole", f:"ballerina.webp", p:"#d2c8e6", m:"", prezzo:'', t:"Sangallo, tulle e nastri di raso."},
   {id:"soldatino", n:"Soldatino", c:"Bambole", f:"soldatino.webp", p:"#ecd3d9", m:"", prezzo:'', t:"Stoffa a stelle, cinghie cucite in rosso."},
   {id:"celeste", n:"Bambola azzurra", c:"Bambole", f:"celeste.webp", p:"#e5dccb", m:"", prezzo:'', t:"Abito a pois, capelli di lana."},
@@ -291,67 +350,111 @@ const PEZZI = [
   {id:"alberi", n:"Alberi", c:"Bosco", f:"melo.webp", p:"#cddbec", m:"", prezzo:'', t:"Feltro e lana. Melo, abeti e altri."},
   {id:"lampada", n:"Lampada a pois", c:"Per la cameretta", f:"lampada.webp", p:"#e5dccb", m:"", prezzo:'', t:"Paralume a pois con i pon pon."}
 ];
-const $=i=>document.getElementById(i);
-let cesto=[];
-try{cesto=JSON.parse(localStorage.getItem('cestino')||'[]').filter(i=>PEZZI.some(p=>p.id===i))}catch{cesto=[]}
+function $(i){return document.getElementById(i)}
+function tutti(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
+function trova(id){return PEZZI.filter(function(p){return p.id===id})[0]}
+function dentro(id){return cesto.indexOf(id)>-1}
+function scelti(){return PEZZI.filter(function(p){return dentro(p.id)})}
+function sali(e,s){ /* come closest() */
+  var m=Element.prototype.matches||Element.prototype.msMatchesSelector;
+  while(e&&e.nodeType===1){if(m.call(e,s))return e;e=e.parentNode}
+  return null;
+}
+var cesto=[];
+try{cesto=JSON.parse(localStorage.getItem('cestino')||'[]').filter(trova)}catch(e){cesto=[]}
 
-$('banco').innerHTML=PEZZI.map(p=>`<article class="pezzo" data-c="${p.c}"><button class="zoom campione ${p.m}" type="button" style="--p:${p.p}"><img loading="lazy" src="img/${p.f}" alt="${p.n}"></button><h3>${p.n}</h3><p>${p.t}</p>${p.prezzo?`<span class="prezzo">${p.prezzo}</span>`:''}<button class="metti" type="button" data-metti="${p.id}"></button></article>`).join('');
-$('filtri').innerHTML=['Tutto',...new Set(PEZZI.map(p=>p.c))].map((c,i)=>`<button type="button" data-filtro="${c}" aria-pressed="${!i}">${c}</button>`).join('');
+$('banco').innerHTML=PEZZI.map(function(p){
+  return '<article class="pezzo" data-c="'+p.c+'"><button class="zoom campione '+p.m+'" type="button" style="--p:'+p.p+'"><img loading="lazy" src="img/'+p.f+'" alt="'+p.n+'"></button><h3>'+p.n+'</h3><p>'+p.t+'</p>'+(p.prezzo?'<span class="prezzo">'+p.prezzo+'</span>':'')+'<button class="metti" type="button" data-metti="'+p.id+'"></button></article>';
+}).join('');
+var gruppi=['Tutto'];
+PEZZI.forEach(function(p){if(gruppi.indexOf(p.c)<0)gruppi.push(p.c)});
+$('filtri').innerHTML=gruppi.map(function(c,i){return '<button type="button" data-filtro="'+c+'" aria-pressed="'+!i+'">'+c+'</button>'}).join('');
 
-const testo=()=>{const n=PEZZI.filter(p=>cesto.includes(p.id)).map(p=>'- '+p.n+(p.prezzo?' ('+p.prezzo+')':'')),t=$('testo').value.trim();
-  return 'Ciao! '+(n.length?'Mi interessano questi pezzi:\n'+n.join('\n'):'Vorrei qualche informazione sui vostri pezzi.')+(t?'\n\n'+t:'')};
-const wa=CONTATTI.whatsapp.replace(/\D/g,'');
-$('canali').innerHTML=(wa?'<a class="btn" id="wa">Invia con WhatsApp</a>':'')+(CONTATTI.email?`<a class="btn" id="posta">Scrivi a ${CONTATTI.email}</a>`:'')+`<button class="btn ${wa||CONTATTI.email?'alt':''}" type="submit" id="invia">Copia la richiesta</button>`;
+function testo(){
+  var n=scelti().map(function(p){return '- '+p.n+(p.prezzo?' ('+p.prezzo+')':'')}),t=$('testo').value.trim();
+  return 'Ciao! '+(n.length?'Mi interessano questi pezzi:\n'+n.join('\n'):'Vorrei qualche informazione sui vostri pezzi.')+(t?'\n\n'+t:'');
+}
+var wa=CONTATTI.whatsapp.replace(/\D/g,'');
+$('canali').innerHTML=(wa?'<a class="btn" id="wa">Invia con WhatsApp</a>':'')+(CONTATTI.email?'<a class="btn" id="posta">Scrivi a '+CONTATTI.email+'</a>':'')+'<button class="btn '+(wa||CONTATTI.email?'alt':'')+'" type="submit" id="invia">Copia la richiesta</button>';
 $('manca').hidden=!!(wa||CONTATTI.email);
-const link=()=>{const t=encodeURIComponent(testo());
+function link(){
+  var t=encodeURIComponent(testo());
   if(wa)$('wa').href='https://wa.me/'+wa+'?text='+t;
-  if(CONTATTI.email)$('posta').href='mailto:'+CONTATTI.email+'?subject='+encodeURIComponent('Richiesta dal sito')+'&body='+t};
-const mostra=()=>{
+  if(CONTATTI.email)$('posta').href='mailto:'+CONTATTI.email+'?subject='+encodeURIComponent('Richiesta dal sito')+'&body='+t;
+}
+function mostra(){
   $('conta').textContent=cesto.length;$('vuoto').hidden=cesto.length>0;$('stato').textContent='';
   document.querySelector('.cesta').setAttribute('aria-label','Cestino, pezzi: '+cesto.length);
-  $('lista').innerHTML=PEZZI.filter(p=>cesto.includes(p.id)).map(p=>`<li><img src="img/${p.f}" alt=""><span>${p.n}</span><button type="button" data-togli="${p.id}" aria-label="Togli ${p.n}">Togli</button></li>`).join('');
-  document.querySelectorAll('[data-metti]').forEach(b=>{const s=cesto.includes(b.dataset.metti);b.setAttribute('aria-pressed',s);b.textContent=s?'È nel cestino':'Aggiungi al cestino'});
-  try{localStorage.setItem('cestino',JSON.stringify(cesto))}catch{}
+  $('lista').innerHTML=scelti().map(function(p){return '<li><img src="img/'+p.f+'" alt=""><span>'+p.n+'</span><button type="button" data-togli="'+p.id+'" aria-label="Togli '+p.n+'">Togli</button></li>'}).join('');
+  tutti('[data-metti]',function(b){var s=dentro(b.getAttribute('data-metti'));b.setAttribute('aria-pressed',s);b.textContent=s?'È nel cestino':'Aggiungi al cestino'});
+  try{localStorage.setItem('cestino',JSON.stringify(cesto))}catch(e){}
   link();
-};
+}
 mostra();
 $('testo').addEventListener('input',link);
 $('testo').addEventListener('change',link);
-$('modulo').addEventListener('submit',async e=>{e.preventDefault();
-  try{await navigator.clipboard.writeText(testo());$('stato').textContent='Richiesta copiata. Ora incollala in un messaggio.'}
-  catch{$('stato').textContent='Copiala da qui: '+testo()}
+
+function esito(ok){$('stato').textContent=ok?'Richiesta copiata. Ora incollala in un messaggio.':'Copiala da qui: '+testo()}
+function copiaVecchia(){
+  var a=document.createElement('textarea'),ok=false;
+  a.value=testo();a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(a);a.select();a.setSelectionRange(0,a.value.length);
+  try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(a);esito(ok);
+}
+$('modulo').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(testo()).then(function(){esito(true)},copiaVecchia);
+  else copiaVecchia();
 });
-const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+
+var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* il pezzo vola nel cestino */
-const lancia=(b,f)=>{
-  if(calmo.matches)return;
-  const z=(b.closest('.pezzo,.casa,.cesto')||b).querySelector('.zoom').getBoundingClientRect(),c=$('conta').getBoundingClientRect(),g=new Image();
-  g.src='img/'+f;g.alt='';g.className='vola';
-  g.style.cssText=`left:${z.left+z.width/2-70}px;top:${z.top+z.height/2-70}px;width:140px;height:140px`;
-  document.body.append(g);
-  const x=c.left+c.width/2-z.left-z.width/2,y=c.top+c.height/2-z.top-z.height/2;
-  g.animate([{transform:'none'},{transform:`translate(${x*.45}px,${y*.45-90}px) scale(.8) rotate(-14deg)`,offset:.5},{transform:`translate(${x}px,${y}px) scale(.12) rotate(20deg)`}],{duration:750,easing:'ease-in-out'}).onfinish=()=>{
-    g.remove();const n=$('conta');n.classList.remove('salta');void n.offsetWidth;n.classList.add('salta')};
-};
+function lancia(b){
+  if(calmo||!document.body.animate)return;
+  var foto=(sali(b,'.pezzo')||sali(b,'.casa')||sali(b,'.cesto')).querySelector('.zoom'),z=foto.getBoundingClientRect(),c=$('conta').getBoundingClientRect(),g=new Image();
+  g.src=foto.querySelector('img').src;g.alt='';g.className='vola';
+  g.style.cssText='left:'+(z.left+z.width/2-70)+'px;top:'+(z.top+z.height/2-70)+'px;width:140px;height:140px';
+  document.body.appendChild(g);
+  var x=c.left+c.width/2-z.left-z.width/2,y=c.top+c.height/2-z.top-z.height/2;
+  g.animate([{transform:'none'},{transform:'translate('+x*.45+'px,'+(y*.45-90)+'px) scale(.8) rotate(-14deg)',offset:.5},{transform:'translate('+x+'px,'+y+'px) scale(.12) rotate(20deg)'}],{duration:750,easing:'ease-in-out'}).onfinish=function(){
+    var n=$('conta');document.body.removeChild(g);n.classList.remove('salta');void n.offsetWidth;n.classList.add('salta');
+  };
+}
 /* le violette si ricamano quando arrivi al cestino */
-const ramo=document.querySelector('.ramo');
-if(!calmo.matches&&'IntersectionObserver' in window){
-  ramo.classList.add('attesa');
-  const vedi=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){ramo.classList.replace('attesa','ricama');vedi.disconnect()}},{threshold:.4});
+var ramo=document.querySelector('.ramo');
+if(!calmo&&'IntersectionObserver' in window){
+  ramo.setAttribute('class','ramo attesa');
+  var vedi=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){ramo.setAttribute('class','ramo ricama');vedi.disconnect()}},{threshold:.4});
   vedi.observe(ramo);
 }
-const dlg=$('grande'),big=dlg.querySelector('img');
-document.addEventListener('click',e=>{
-  const q=s=>e.target.closest(s);let b;
-  if(b=q('[data-metti]')){const i=b.dataset.metti;if(!cesto.includes(i))lancia(b,PEZZI.find(p=>p.id===i).f);cesto=cesto.includes(i)?cesto.filter(x=>x!==i):[...cesto,i];mostra()}
-  else if(b=q('[data-togli]')){cesto=cesto.filter(x=>x!==b.dataset.togli);mostra();($('lista').querySelector('button')||$('testo')).focus()}
-  else if(b=q('[data-filtro]')){const f=b.dataset.filtro;
-    document.querySelectorAll('#filtri [data-filtro]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.filtro===f));
-    document.querySelectorAll('.pezzo').forEach(x=>x.hidden=f!=='Tutto'&&x.dataset.c!==f)}
-  else if(b=q('.zoom')){const i=b.querySelector('img');big.src=i.src;big.alt=i.alt;dlg.showModal()}
-  else if(dlg.open&&(e.target===dlg||q('dialog .btn')))dlg.close();
-});
+/* foto ingrandita: se il browser non ha le finestre di dialogo ne imita una */
+var dlg=$('grande'),big=dlg.querySelector('img');
+function apri(i){
+  big.src=i.src;big.alt=i.alt;
+  if(dlg.showModal)dlg.showModal();
+  else{dlg.setAttribute('open','');dlg.className='finta';dlg.querySelector('.btn').focus()}
 }
+function chiudi(){if(dlg.close)dlg.close();else{dlg.removeAttribute('open');dlg.className=''}}
+document.addEventListener('keydown',function(e){if(dlg.className==='finta'&&(e.key==='Escape'||e.key==='Esc'))chiudi()});
+document.addEventListener('click',function(e){
+  var b,i,f;
+  if(b=sali(e.target,'[data-metti]')){
+    i=b.getAttribute('data-metti');
+    if(dentro(i))cesto=cesto.filter(function(x){return x!==i});
+    else{lancia(b);cesto=cesto.concat(i)}
+    mostra();
+  }else if(b=sali(e.target,'[data-togli]')){
+    i=b.getAttribute('data-togli');
+    cesto=cesto.filter(function(x){return x!==i});mostra();($('lista').querySelector('button')||$('testo')).focus();
+  }else if(b=sali(e.target,'[data-filtro]')){
+    f=b.getAttribute('data-filtro');
+    tutti('#filtri [data-filtro]',function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filtro')===f)});
+    tutti('.pezzo',function(x){x.hidden=f!=='Tutto'&&x.getAttribute('data-c')!==f});
+  }else if(b=sali(e.target,'.zoom'))apri(b.querySelector('img'));
+  else if(e.target===dlg||sali(e.target,'dialog .btn'))chiudi();
+});
+})();
 </script>
 </body>
 </html>
